@@ -1,9 +1,9 @@
 return {
 	api = 2,
-	min_base = "3.1.0",
+	min_base = "3.1.1",
 	id = "staves",
 	label = "Staves",
-	version = "1.2.0",
+	version = "1.2.1",
 	sources = {
 		{
 			id = "staff", categories = { "mine", "team" }, label = "Staff: Inferno", description = "Psyker Inferno staff streams and their wall impacts. The glow an impact leaves on the ground takes the nearest of 12 hues.",

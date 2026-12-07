@@ -91,8 +91,8 @@ return function(context)
 
 	local IMPACT_GLOW_TEMPLATE_FILE = "7082301abe176951.impactglowtemplate"
 	local IMPACT_GLOW_FILE = "7082301abe176951.impactglow"
-	local IMPACT_GLOW_SIZE = 374957
-	local IMPACT_GLOW_OFFSET = 244
+	local IMPACT_GLOW_SIZE = 324413
+	local IMPACT_GLOW_OFFSET = 232
 
 	local GLOW_SLOTS = module_data("glow_slots")
 
@@ -101,19 +101,19 @@ return function(context)
 	}
 	local GLOW_IMPACT_TEMPLATE = "7082301abe176951.impactglowtemplate"
 	local GLOW_MUZZLE_TEMPLATE = "0937ecdd02b49a51.glowtemplate"
-	local GLOW_IMPACT_SIZE, GLOW_IMPACT_OFFSET = 374957, 244
+	local GLOW_IMPACT_SIZE, GLOW_IMPACT_OFFSET = 324413, 232
 	local GLOW_MUZZLE_SIZE, GLOW_MUZZLE_OFFSET = 308, 264
 
 	local SURFACE_BAKED = {
-		{ template = "f0f0000000000101.surftemplate", file = "f0f0000000000101.glowpal", size = 393660, offset = 244 },
-		{ template = "f0f0000000000102.surftemplate", file = "f0f0000000000102.glowpal", size = 374989, offset = 244 },
+		{ template = "f0f0000000000101.surftemplate", file = "f0f0000000000101.glowpal", size = 341860, offset = 232 },
+		{ template = "f0f0000000000102.surftemplate", file = "f0f0000000000102.glowpal", size = 324477, offset = 232 },
 	}
 
 	local has_source = context.has_source
 
 	local PLASMA_TRAIL_TEMPLATE = "c9a22ea5418d46c4.plasmatemplate"
-	local PLASMA_TRAIL_SIZE = 116416
-	local PLASMA_TRAIL_OFFSET = 328
+	local PLASMA_TRAIL_SIZE = 94340
+	local PLASMA_TRAIL_OFFSET = 316
 	local PLASMA_TRAIL_SLOTS = module_data("plasma_trail_slots")
 
 	local function glow_hsv_rgb(h, s, v)

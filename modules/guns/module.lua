@@ -1,9 +1,9 @@
 return {
 	api = 2,
-	min_base = "3.1.0",
+	min_base = "3.1.1",
 	id = "guns",
 	label = "Guns",
-	version = "1.2.0",
+	version = "1.2.1",
 	sources = {
 		{
 			id = "flamer", categories = { "mine", "team" }, label = "Flamer", description = "Zealot flamer streams and wall impacts.",

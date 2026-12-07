@@ -1,7 +1,7 @@
 --[[
 	Name: Polychromatic
 	Author: Wobin
-	Date: 24/10/2026
+	Date: 07/12/2026
 ]]--
 
 local mod = get_mod("Polychromatic")
@@ -191,7 +191,7 @@ local function probe_material_format(format)
 	return format
 end
 
-local _material_format = probe_material_format({ expected = 62, probe = "../bundle/data/e9/e90383bc561fd9ae" })
+local _material_format = probe_material_format({ expected = 68, probe = "../bundle/data/e9/e90383bc561fd9ae" })
 
 if not _material_format.ok then
 	if asset_redirect then

@@ -2,6 +2,6 @@ return {
 	{
 		stock = "data/af/af395bb3270f316d",
 		file = "af395bb3270f316d.livehsv",
-		sha256 = "f347c86781249ebbcf2b793c75f474ee55789d5c3340776c24efd2598ffd6ed7",
+		sha256 = "0c2def1bf68923dbbe0bb9d16238142e8a6ff18e142e3bfb954e75fffc2fede9",
 	},
 }
