@@ -59,6 +59,16 @@ local function malformed(manifest)
 				return "malformed sources"
 			end
 		end
+
+		if source.weapons ~= nil and type(source.weapons) ~= "table" then
+			return "malformed sources"
+		end
+
+		for _, prefix in ipairs(source.weapons or {}) do
+			if type(prefix) ~= "string" or prefix == "" then
+				return "malformed sources"
+			end
+		end
 	end
 
 	for _, name in ipairs(packages or {}) do

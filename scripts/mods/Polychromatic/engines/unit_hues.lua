@@ -1,6 +1,7 @@
 return function(mod, core, data_list)
 	local murmur_preimage = core.murmur_preimage
 	local HUES = 12
+	local UNIT_MARK = "polychromatic_hue_unit"
 	local SMOKE_TEMPLATE = "scripts/extension_systems/unit_templates/smoke_fog_unit_template"
 	local THRESHOLD_SETTINGS = { mine = "shield_mine_damage_threshold", team = "shield_team_damage_threshold" }
 	local UNITS = {}
@@ -24,6 +25,8 @@ return function(mod, core, data_list)
 	local type = type
 	local Unit_alive = Unit.alive
 	local Unit_debug_name = Unit.debug_name
+	local Unit_get_data = Unit.get_data
+	local Unit_set_data = Unit.set_data
 	local Unit_set_material = Unit.set_material
 
 	local _ready = {}
@@ -33,6 +36,7 @@ return function(mod, core, data_list)
 	local _applied = setmetatable({}, { __mode = "k" })
 	local _owner = setmetatable({}, { __mode = "k" })
 	local _attached = setmetatable({}, { __mode = "k" })
+	local _marked = {}
 	local _smoke_copies = setmetatable({}, { __mode = "k" })
 	local _smoke_pending = false
 	local _stock_names = {}
@@ -70,6 +74,17 @@ return function(mod, core, data_list)
 		end
 
 		return names
+	end
+
+	local function parts_of(entry)
+		local parts = entry.parts
+
+		if not parts then
+			parts = { entry }
+			entry.parts = parts
+		end
+
+		return parts
 	end
 
 	local function entry_for(unit)
@@ -143,26 +158,55 @@ return function(mod, core, data_list)
 			return
 		end
 
-		local name = names_for(entry)[index]
+		local parts = parts_of(entry)
 
-		if not core.resource_ready(_ready, name, "material", name) then
-			return
+		for i = 1, #parts do
+			local name = names_for(parts[i])[index]
+
+			if not core.resource_ready(_ready, name, "material", name) then
+				return
+			end
 		end
 
 		_attached[unit] = entry
-		Unit_set_material(unit, entry.slot, name)
+
+		for i = 1, #parts do
+			Unit_set_material(unit, parts[i].slot, names_for(parts[i])[index])
+		end
+
 		_applied[key] = index
+
+		return true
+	end
+
+	local function is_same_unit(unit)
+		return Unit_alive(unit) and (not _marked[unit] or Unit_get_data(unit, UNIT_MARK) == true)
+	end
+
+	local function forget_unit(unit)
+		_marked[unit] = nil
+		_entry_of[unit] = nil
+		_owner[unit] = nil
+		_applied[unit] = nil
+		_attached[unit] = nil
+	end
+
+	local function restore_parts(unit, entry)
+		local parts = parts_of(entry)
+		local restored = true
+
+		for i = 1, #parts do
+			local name = stock_name(parts[i].material)
+
+			restored = name ~= nil and pcall(Unit_set_material, unit, parts[i].slot, name) and restored
+		end
+
+		return restored
 	end
 
 	function hues.restore()
 		for unit, entry in pairs(_attached) do
-			local name = Unit_alive(unit) and stock_name(entry.material)
-
-			if name then
-				if pcall(Unit_set_material, unit, entry.slot, name) then
-					_attached[unit] = nil
-				end
-			elseif not Unit_alive(unit) then
+			if not is_same_unit(unit) or restore_parts(unit, entry) then
 				_attached[unit] = nil
 			end
 		end
@@ -172,14 +216,14 @@ return function(mod, core, data_list)
 		end
 
 		if hues.in_use() then
-			mod:info("shield and smoke colour: package resources are still attached after restore")
+			mod:info("unit colour: package resources are still attached after restore")
 		end
 	end
 
 	function hues.in_use()
 		for _, list in ipairs({ _attached, _smoke_copies }) do
 			for unit in pairs(list) do
-				if Unit_alive(unit) then
+				if is_same_unit(unit) then
 					return true
 				end
 
@@ -237,12 +281,49 @@ return function(mod, core, data_list)
 
 		if not ok then
 			_failed = true
-			mod:info("shield and smoke colour disabled for this session: %s", core.with_traceback(result))
+			mod:info("unit colour disabled for this session: %s", core.with_traceback(result))
 
 			return fallback
 		end
 
 		return result
+	end
+
+	local function recolour_unit(unit, owner_unit)
+		if not Unit_alive(unit) then
+			return false
+		end
+
+		if not _marked[unit] or not Unit_get_data(unit, UNIT_MARK) then
+			for marked in pairs(_marked) do
+				if not Unit_alive(marked) then
+					forget_unit(marked)
+				end
+			end
+
+			forget_unit(unit)
+			Unit_set_data(unit, UNIT_MARK, true)
+			_marked[unit] = true
+		end
+
+		if hues.update(unit, unit, owner_unit, nil) then
+			return true
+		end
+
+		local entry = _attached[unit]
+
+		if entry and wanted_index(entry, _owner[unit], nil) == nil and restore_parts(unit, entry) then
+			_attached[unit] = nil
+			_applied[unit] = nil
+
+			return true
+		end
+
+		return false
+	end
+
+	function hues.recolour(unit, owner_unit)
+		return guarded(recolour_unit, false, unit, owner_unit)
 	end
 
 	mod:hook_safe(CLASS.PsykerForceFieldUnitExtension, "update", function(self, unit)

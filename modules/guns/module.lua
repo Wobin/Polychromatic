@@ -1,24 +1,25 @@
 return {
 	api = 2,
-	min_base = "3.1.1",
+	min_base = "3.2.0",
 	id = "guns",
 	label = "Guns",
-	version = "1.2.1",
+	version = "1.3.0",
 	sources = {
 		{
-			id = "flamer", categories = { "mine", "team" }, label = "Flamer", description = "Zealot flamer streams and wall impacts.",
+			id = "flamer", categories = { "mine", "team" }, weapons = { "flamer_p1_", "flamer_pistol_p1_" }, label = "Flamer", description = "Zealot flamer streams and wall impacts.",
 			widgets = {
 				{ setting_id = "flamer_burn", type = "checkbox", default_value = true },
 			},
 		},
-		{ id = "las", categories = { "mine", "team" }, label = "Las weapons", description = "Las beams, muzzle flashes and impacts for lasguns, laspistols and the Helbore." },
-		{ id = "phosphor", categories = { "mine", "team" }, label = "Phosphor pistol", description = "Phosphor pistol muzzle flash, hit impacts, the backblast on each enemy hit and the magazine glow. The shot trail and the burn stay stock." },
+		{ id = "las", categories = { "mine", "team" }, weapons = { "lasgun_", "laspistol_" }, label = "Las weapons", description = "Las beams, muzzle flashes and impacts for lasguns, laspistols and the Helbore." },
+		{ id = "meltagun", categories = { "mine", "team" }, weapons = { "meltagun_" }, label = "Meltagun", description = "Meltagun charge-up, muzzle flash, beam, impacts and exhaust. The beam core and muzzle flash take the nearest of 12 hues. The heat haze stays stock.", no_hidden = true },
+		{ id = "phosphor", categories = { "mine", "team" }, weapons = { "phosphor_pistol_" }, label = "Phosphor pistol", description = "Phosphor pistol muzzle flash, hit impacts, the backblast on each enemy hit and the magazine glow. The shot trail and the burn stay stock." },
 		{ id = "phosphor_glow", categories = { "mine", "team" }, label = "Phosphor pistol: glow", description = "The magazine glow.", glow_of = "phosphor", no_hidden = true },
-		{ id = "plasma", categories = { "mine", "team" }, label = "Plasma gun", description = "Plasma gun muzzle, charge, overcharge vents, beams, impacts and charged explosions, plus the barrel fins cold and hot. The heat gauge stays stock." },
+		{ id = "plasma", categories = { "mine", "team" }, weapons = { "plasmagun_" }, label = "Plasma gun", description = "Plasma gun muzzle, charge, overcharge vents, beams, impacts and charged explosions, plus the barrel fins cold and hot. The heat gauge stays stock." },
 		{ id = "plasma_glow", categories = { "mine", "team" }, label = "Plasma gun: glow", description = "The barrel fins, cold and hot, in the nearest of 12 hues.", glow_of = "plasma", no_hidden = true },
 	},
-	packages = { "guns_burn", "guns_flame", "guns_glow", "guns_las", "guns_phosphor", "guns_plasma" },
-	engines = { "live_tint", "colour_channels", "burn", "weapon_glow", "bolt_palettes", "scene_lights" },
+	packages = { "guns_burn", "guns_flame", "guns_glow", "guns_las", "guns_meltagun", "guns_phosphor", "guns_plasma" },
+	engines = { "live_tint", "colour_channels", "burn", "weapon_glow", "bolt_palettes", "scene_lights", "unit_hues" },
 	data = {
 		redirects = "redirects",
 		las_redirects = "las_redirects",
@@ -28,6 +29,7 @@ return {
 		direct_effects = "direct_effects",
 		spawn_vector_clouds = "spawn_vector_clouds",
 		encoded_effects = "encoded_effects",
+		named_clouds = "named_clouds",
 		glow_particle_palettes = "glow_particle_palettes",
 		burn_palettes = "burn_palettes",
 		plasma_fins = "plasma_fins",
@@ -37,5 +39,6 @@ return {
 		burn = "burn",
 		weapon_glow = "weapon_glow",
 		scene_lights = "scene_lights",
+		unit_hues = "unit_hues",
 	},
 }

@@ -1,4 +1,11 @@
 return {
+	["content/fx/particles/weapons/rifles/meltagun/meltagun_beam_1p"] = "meltagun",
+	["content/fx/particles/weapons/rifles/meltagun/meltagun_beam_3p"] = "meltagun",
+	["content/fx/particles/weapons/rifles/meltagun/meltagun_beam_end"] = "meltagun",
+	["content/fx/particles/weapons/rifles/meltagun/meltagun_beam_muzzle_1p"] = "meltagun",
+	["content/fx/particles/weapons/rifles/meltagun/meltagun_beam_muzzle_3p"] = "meltagun",
+	["content/fx/particles/weapons/rifles/meltagun/meltagun_charge_start"] = "meltagun",
+	["content/fx/particles/weapons/rifles/meltagun/meltagun_post_fire_exhaust"] = "meltagun",
 	["content/fx/particles/impacts/weapons/phosphor_pistol/phosphor_impact_01"] = "phosphor",
 	["content/fx/particles/weapons/pistols/phosphorpistol/phosphor_pistol_impact_blast"] = "phosphor",
 	["content/fx/particles/weapons/pistols/phosphorpistol/phosphor_pistol_muzzle"] = "phosphor",

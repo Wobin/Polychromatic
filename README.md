@@ -20,11 +20,11 @@ Either way you end with `mods/Polychromatic/Polychromatic.mod`. Add `Polychromat
 | Staves | `Polychromatic - Staves.zip` | Staff: Inferno, Staff: Surge, Staff: Trauma, Staff: Voidstrike |
 | Grenades | `Polychromatic - Grenades.zip` | Grenade: Chem, Grenade: Fire, Grenade: Flash, Grenade: Smoke |
 | Psyker | `Polychromatic - Psyker.zip` | Assail, Brain Burst, Force greatsword, Smite, Telekine Shield |
-| Guns | `Polychromatic - Guns.zip` | Flamer, Las weapons, Phosphor pistol, Plasma gun |
+| Guns | `Polychromatic - Guns.zip` | Flamer, Las weapons, Meltagun, Phosphor pistol, Plasma gun |
 | Skitarii | `Polychromatic - Skitarii.zip` | Arc maul, Arc rifle, Power sword, Servo-Skull flame, Servo-Skull las |
 | Hazards | `Polychromatic - Hazards.zip` | Enemy sniper laser, Explosive barrels |
 
-The options list the installed modules under General, and the **Source** dropdown holds only their sources. With no module installed the game is fully stock.
+The options list the installed modules under General, and the **Source** dropdown holds only their sources. If you are holding a weapon, blitz or Telekine Shield that has a source, the dropdown opens on that source; otherwise it stays on the last one you picked. With no module installed the game is fully stock.
 
 ## Adding and removing modules
 
@@ -73,6 +73,7 @@ Each source has its own settings, chosen from the **Source** dropdown in the mod
 |---|---|
 | Flamer | Zealot flamer streams and wall impacts. Enemies you set alight burn in that colour. |
 | Las weapons | Beams, muzzle flashes and impacts for lasguns, laspistols and the Helbore. |
+| Meltagun | Charge-up, muzzle flash, beam, impacts, cast light and exhaust. The beam core and muzzle flash take the nearest of 12 hues. The heat haze stays stock. No Hidden. |
 | Phosphor pistol | Muzzle flash, hit impacts, the backblast on each enemy hit and the magazine glow. The shot trail and the burn stay stock. Ticking "Weapon glow uses its own colour" gives the magazine glow a colour of its own. |
 | Plasma gun | Muzzle, charge, overcharge vents, beams, impacts, charged explosions and the barrel fins, cold and hot. The heat gauge stays stock. Ticking "Weapon glow uses its own colour" gives the fins a colour of their own, the nearest of 12 hues. |
 

@@ -3,6 +3,7 @@ local SLOT_SCRIPT_SPAWNERS = {
 	ForceWeaponWindSlashStageEffects = { "update", "wield" },
 	ForceWeaponWindSlashActivationEffects = { "update_unit_position" },
 	PlasmagunOverheatEffects = { "update" },
+	MeltagunBeamEffects = { "update_unit_position" },
 	ForceStaffAoeTargetingEffects = { "update" },
 	PsykerSingleTargetEffects = { "update" },
 	ChainLightningTargetEffects = { "update" },
@@ -61,6 +62,7 @@ return function(mod, core, data_list)
 		spawn_vector_clouds = core.data("spawn_vector_clouds"),
 		flash = core.data("flash_effects"),
 		encoded = core.data("encoded_effects"),
+		named_clouds = core.data("named_clouds"),
 		unreachable = core.data("unreachable_effects"),
 	}
 	local CLOUDS = {}
@@ -101,11 +103,13 @@ return function(mod, core, data_list)
 
 	local _cloud_cache = {}
 	local _cloud_misses = {}
+	local _named_clouds = {}
 	local _spawn_serial = {}
 
 	local function forget_particle(particle_id)
 		_cloud_cache[particle_id] = nil
 		_cloud_misses[particle_id] = nil
+		_named_clouds[particle_id] = nil
 		_spawn_serial[particle_id] = (_spawn_serial[particle_id] or 0) + 1
 	end
 
@@ -148,6 +152,19 @@ return function(mod, core, data_list)
 
 		for i = 1, MAX_CLOUDS do
 			local cloud = CLOUDS[i]
+
+			if World_has_particles_material(world, particle_id, cloud) then
+				World_set_particles_material_scalar(world, particle_id, cloud, VARIABLE, value)
+
+				found = found or {}
+				found[#found + 1] = cloud
+			end
+		end
+
+		local named = _named_clouds[particle_id]
+
+		for i = 1, named and #named or 0 do
+			local cloud = named[i]
 
 			if World_has_particles_material(world, particle_id, cloud) then
 				World_set_particles_material_scalar(world, particle_id, cloud, VARIABLE, value)
@@ -553,6 +570,10 @@ return function(mod, core, data_list)
 			local stat = effect_stat(effect_name)
 
 			stat.substituted = stat.substituted + 1
+
+			if particle_id then
+				_named_clouds[particle_id] = EFFECT_TABLES.named_clouds[effect_name]
+			end
 		end
 
 		if not particle_id then
@@ -738,7 +759,65 @@ return function(mod, core, data_list)
 	end
 
 	local DECAL_SWAP = ENGINE.decal_swap
+	local function recolour_beam_unit(unit_hues, unit, owner_unit, in_first_person)
+		if unit_hues.recolour(unit, owner_unit) then
+			Unit.set_shader_pass_flag_for_meshes_in_unit_and_childs(unit, "custom_fov", in_first_person)
+		end
+	end
+
+	local function recolour_meltagun(self, category)
+		local unit_hues = ENGINE.unit_hues
+		local beam_unit, muzzle_unit = self._beam_unit, self._beam_muzzle_unit
+
+		if unit_hues and (beam_unit or muzzle_unit) then
+			local owner_unit = slot_script_unit(self)
+			local in_first_person = self._is_in_first_person == true
+
+			if beam_unit then
+				recolour_beam_unit(unit_hues, beam_unit, owner_unit, in_first_person)
+			end
+
+			if muzzle_unit then
+				recolour_beam_unit(unit_hues, muzzle_unit, owner_unit, in_first_person)
+			end
+		end
+
+		local beam_id, muzzle_id = self._beam_effect_id, self._beam_muzzle_effect_id
+		local impact_ids = self._impact_effect_ids
+		local minion_id, surface_id = impact_ids.minion, impact_ids.surface
+
+		if not (beam_id or muzzle_id or minion_id or surface_id) then
+			return
+		end
+
+		local profile = profile_for("meltagun", category)
+
+		if not profile or not profile.show or profile.mode ~= "rainbow" then
+			return
+		end
+
+		local world = self._world
+		local value = encoded_value(profile, gameplay_time())
+
+		if beam_id then
+			tint(world, beam_id, value)
+		end
+
+		if muzzle_id then
+			tint(world, muzzle_id, value)
+		end
+
+		if minion_id then
+			tint(world, minion_id, value)
+		end
+
+		if surface_id then
+			tint(world, surface_id, value)
+		end
+	end
+
 	local SLOT_SCRIPT_AFTER = {
+		MeltagunBeamEffects = recolour_meltagun,
 		ForceStaffAoeTargetingEffects = DECAL_SWAP and DECAL_SWAP.recolour or nil,
 	}
 

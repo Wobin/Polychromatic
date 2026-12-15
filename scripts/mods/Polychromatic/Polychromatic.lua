@@ -1,7 +1,7 @@
 --[[
 	Name: Polychromatic
 	Author: Wobin
-	Date: 07/12/2026
+	Date: 15/12/2026
 ]]--
 
 local mod = get_mod("Polychromatic")
@@ -1026,6 +1026,10 @@ mod:io_dofile("Polychromatic/scripts/mods/Polychromatic/options_labels")(mod, {
 	has_sniper = has_source("sniper"),
 	redshift_owns_sniper = redshift_owns_sniper,
 })
+
+if #REGISTRY.sources > 0 then
+	mod:io_dofile("Polychromatic/scripts/mods/Polychromatic/options_preselect")(mod, REGISTRY.sources)
+end
 
 startup_detail.lap("other", "labels")
 

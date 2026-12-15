@@ -71,7 +71,8 @@ smoke cloud and the shield are units, not effects that can be stopped.
 Used for flame, las, plasma, force sword, staff and blitz effects.
 
 - The copy's colour clouds are **renamed** so the mod can address them at runtime: cloud names are stored as hashes,
-  so each colour cloud gets a known name in its copy.
+  so each colour cloud gets a known name in its copy. A cloud the game itself writes to by name keeps its stock name
+  and is listed in the module's `named_clouds` data. It is tinted only on the package copy, never on the stock effect.
 - The parent material behind those clouds uses a **patched colour shader** that reads one material scalar the stock
   shader ignores, `lighting_far_range`, and tints its output by it.
 - At spawn the mod writes the owner's colour into that scalar on each renamed cloud. Saturation, hue and brightness
@@ -173,7 +174,8 @@ into it; zero means stock. Every breed except the daemonhost is covered.
 A unit's material slot is swapped for one of twelve baked-hue copies of its material, following the owner's hue. The
 copies keep the stock material's inputs, so the game's own per-frame values (such as a shield's fade, or a power
 sword's charge) still apply. Saturation and brightness are fixed at full in the copies. On a held weapon the swap is
-part of the weapon surface glow pass, keyed by the attachment unit and its material slot.
+part of the weapon surface glow pass, keyed by the attachment unit and its material slot. A unit with several coloured
+materials has them all swapped together, once every copy is loaded.
 
 ## Sources by module
 
@@ -294,6 +296,18 @@ Each module lists its sources by name. A source is present only while its module
 - Impact glare on enemies, surfaces, armour and snow: **hue copies** (colour keys), with live tint on top.
 - The heavy laspistol's muzzle glow: **hue copies** (baked materials).
 
+#### Meltagun (mine, team)
+
+- Charge-up, beam glow, muzzle flames, impacts and exhaust: **live tint**. The beam glow and some impact, charge-up and
+  exhaust clouds keep their stock names.
+- The light cast by the muzzle flash, impact and exhaust: **hue copies** (colour keys).
+- The energy cone at the muzzle: **hue copies** (unit copies, and baked colours on the third-person cone).
+- The beam core and the muzzle flash: **unit material swap**. The third-person flash has two materials, and both take
+  the one hue.
+- In Rainbow the beam core, muzzle flash and live-tinted clouds change while the beam is held; the energy cone and the
+  cast light keep the hue they spawned with.
+- The source offers no Hidden.
+
 #### Phosphor pistol (mine, team)
 
 - Muzzle flash, hit impacts and the backblast on each enemy hit: **live tint**.
@@ -373,6 +387,8 @@ Each module lists its sources by name. A source is present only while its module
 |---|---|
 | The light inside a las muzzle flash | a cloud with no material |
 | `super_armor_lasgun` | its baked colours are left as the game draws them |
+| Meltagun heat haze | distorts the picture and has no colour |
+| Meltagun elite-kill blessing explosion | left as the game draws it |
 | Phosphor shot trail and burn | left as the game draws them |
 | Explosive barrel smoke, sparks and one outer flame layer | their materials expose no colour input |
 | Surge hand sparks | coloured by a shared texture |
